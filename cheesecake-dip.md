@@ -1,17 +1,19 @@
 # Cheesecake Dip
 
+Category: Snacks
+Minutes: 10
+
 ## Ingredients
 
-|    Amount | Ingredient              |
-|----------:|:------------------------|
-|      8 oz | Cream Cheese (softened) |
-|     ½ cup | Butter (softened)       |
-|     1 tsp | Vanilla                 |
-|     ¾ cup | Powdered Sugar          |
-|    2 tbsp | Brown Sugar             |
-|     ¾ cup | Mini Chocolate Chips    |
-|     ¾ cup | Finely Chopped Walnuts  |
+- 8 oz cream cheese, softened
+- ½ cup butter, softened
+- 1 tsp vanilla
+- ¾ cup powdered sugar
+- 2 tbsp brown sugar
+- ¾ cup mini chocolate chips
+- ¾ cup finely chopped walnuts
+- Chocolate Teddy Grahams, for serving
 
 ## Directions
 
-Mix it all together and serve with **Chocolate Teddy Grahams**.
+1. Mix all the dip ingredients together and serve with Chocolate Teddy Grahams.

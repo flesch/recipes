@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipes</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="awake.js"></script>
+<script defer src="recipes.js"></script><script defer src="app.js"></script>
+</head><body>
+<header><div class="wrap bar">
+<a class="brand" href="./">Recipes</a>
+<label class="search"><span data-icon="search"></span><input id="query" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes or ingredients"></label>
+<button id="saved" aria-pressed="false"><span data-icon="save"></span>Saved</button>
+</div></header>
+<main class="wrap">
+<div id="browse">
+<div class="head">
+<nav aria-label="Recipe categories"></nav>
+<label class="sort"><span data-icon="sort"></span><span id="sortLabel">Sort By</span><span data-icon="down"></span><select id="sort" aria-label="Sort recipes"><option value="">Filename</option><option value="name">A–Z</option><option value="time">Quickest</option></select></label></div>
+<section id="grid" aria-label="Recipes" aria-live="polite"></section>
+</div>
+<article hidden></article>
+</main>
+</body></html>

@@ -1,20 +1,23 @@
 # People Chow
 
-A play on "Puppy Chow", this treat is also known as **Muddy Buddies**.
+Category: Snacks
+Minutes: 15
 
 ## Ingredients
 
-* **4 tbsp**: Margarine
-* **2 cup**: Chocolate Chips
-* **1 ½ cup**: Peanut Butter
-* **1 ½ tsp**: Vanilla
-* **18oz**: Crispix cereal (whole box)
-* **~5 cups**: Powdered Sugar
+- 4 tbsp margarine
+- 2 cups chocolate chips
+- 1½ cups peanut butter
+- 1½ tsp vanilla
+- 18 oz Crispix cereal (whole box)
+- About 5 cups powdered sugar
 
 ## Directions
 
-Microwave margarine, chocolate chips and peanut butter for **1 minute**. Stir, then microwave for **30 seconds**.
+1. Microwave the margarine, chocolate chips and peanut butter for 1 minute. Stir and microwave for another 30 seconds.
+2. Stir until smooth, then add vanilla. Pour over the Crispix and stir until coated.
+3. Pour powdered sugar into a clean large paper bag. Add coated Crispix and shake.
 
-Stir until smooth. Add vanilla. Pour over Crispix cereal and stir until coated.
+## Notes
 
-Pour powdered sugar into a (clean) large paper bag, add coated Crispix and shake.
+A play on “Puppy Chow,” this treat is also known as Muddy Buddies.
