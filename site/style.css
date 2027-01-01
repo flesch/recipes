@@ -77,7 +77,7 @@ aside{border-left:3px solid var(--red);padding-left:18px}
 .ingredientHeader{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
 .ingredientHeader h2{margin:0}
 .scale{display:flex;border:1px solid var(--line);border-radius:2rem}
-.scale button{width:44px;font-size:1rem;font-weight:600;border-radius:50%}
+.scale button{justify-content:center;width:44px;font-size:1rem;font-weight:600;border-radius:50%}
 .scale button[aria-pressed=true]{background:var(--red);color:white}
 .scale button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media(max-width:700px){.ingredientHeader{margin:24px 0 10px}}
