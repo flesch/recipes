@@ -20,7 +20,7 @@ const checked=new Set()
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 const duration=t=>[t>=60?Math.floor(t/60)+' hr':'',t%60?t%60+' min':''].filter(Boolean).join(' ')
 const photo=r=>r.image?`<div class="photo"><img src="${r.image}" alt=""></div>`:`<div class="placeholder">${escapeHTML(r.name[0])}</div>`
-const meta=(r,detail=false)=>`<div class="meta">${r.time?icon('time',17):''}${r.time?(detail?'About ':'')+duration(r.time)+'<i></i>':''}${escapeHTML(r.category)}${detail&&r.yieldText?'<i></i>'+escapeHTML(r.yieldText):''}</div>`
+const meta=(r,detail=false)=>`<div class="meta">${r.time?icon('time',17):''}${r.time?(detail?'About ':'')+duration(r.time)+'<i></i>':''}${escapeHTML(r.category)}${detail&&r.yieldText?'<i></i><span id="yield">'+escapeHTML(r.yieldText)+'</span>':''}</div>`
 function bookmark(r,detail=false){
  const saved=favorites.has(r.id)
  return `<button class="${detail?'saveDetail':'bookmark'}" aria-pressed="${saved}" aria-label="Save ${escapeHTML(r.name)}" data-save="${r.id}">${icon('save')}${detail?(saved?'Saved':'Save'):''}</button>`
@@ -42,8 +42,24 @@ function detail(r){
  $('article').innerHTML=`<div class="actions"><button id="back">${icon('back')}Recipes</button>${bookmark(r,true)}</div>
  <div class="hero">${photo(r)}<div><h1>${escapeHTML(r.name)}</h1>${meta(r,true)}
  <button id="awake" role="switch" aria-checked="false"><span class="track"></span>Keep screen awake</button><div id="wakeStatus" role="status"></div></div></div>
- <div class="instructions"><section><h2>Ingredients</h2>${r.ingredients.map((s,i)=>s.startsWith('#')?'<h3>'+escapeHTML(s.slice(1))+'</h3>':`<label><input type="checkbox" value="${r.id}-${i}" ${checked.has(r.id+'-'+i)?'checked':''}><span>${escapeHTML(s)}</span></label>`).join('')}</section>
+ <div class="instructions"><section><div class="ingredientHeader"><h2>Ingredients</h2>
+ <div class="scale" role="group" aria-label="Recipe multiplier">${[1,2,3].map(n=>`<button data-factor="${n}" aria-pressed="${n===1}">${n}×</button>`).join('')}</div></div>${r.ingredients.map((s,i)=>s.startsWith('#')?'<h3>'+escapeHTML(s.slice(1))+'</h3>':`<label><input type="checkbox" value="${r.id}-${i}" ${checked.has(r.id+'-'+i)?'checked':''}><span data-index="${i}">${escapeHTML(s)}</span></label>`).join('')}</section>
  <section><h2>Directions</h2><ol>${r.steps.map(s=>'<li>'+escapeHTML(s)+'</li>').join('')}</ol>${r.note?'<aside><h3>'+escapeHTML(r.noteTitle)+'</h3><p>'+escapeHTML(r.note)+'</p></aside>':''}</section></div>`
+ const controls = $('.scale')
+ controls.onclick = event => {
+   const factor = Number(event.target.dataset.factor)
+   if (!factor) return
+   for (const button of controls.children) {
+     button.setAttribute('aria-pressed', Number(button.dataset.factor) === factor)
+   }
+   document.querySelectorAll('[data-index]').forEach(el => {
+     el.textContent = scaleAmount(r.ingredients[el.dataset.index], factor)
+   })
+   if (r.yieldText) $('#yield').textContent = scaleAmount(r.yieldText, factor)
+   document.querySelectorAll('.instructions li').forEach((el,i) => {
+     el.textContent = scaledStep(r.steps[i], factor)
+   })
+ }
 }
 function route(){
  stopAwake()
